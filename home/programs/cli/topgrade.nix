@@ -6,10 +6,12 @@
         assume_yes = true;
         disable = [
           "bun"
+          "claude_code"
           "emacs"
           "git_repos"
           "home_manager"
           "hyprpm"
+          "vim"
           "nix"
           "system"
           "tailscale"
