@@ -215,6 +215,16 @@ Add a symbolic version in `Formal` only when translating between the two
 versions in both directions is worth practicing. Leaving `Formal` blank
 skips the Translate and Meaning cards.
 
+`Formal` must be a faithful symbolic translation of `Statement`: each
+side should state the same condition. Avoid notation-only formalizations
+that just name the concept with a symbol, such as
+`\(\operatorname{dom}(f)=X\)` and
+`\(\forall x\exists y\,(y=\bigcup x)\)`, and avoid formalizing an
+equivalent characterization rather than the stated one. When a course
+gives both a primitive (e.g. ∈-only) form and a shorthand, use the
+primitive form in `Formal` and put the shorthand in Extra. If no
+faithful, non-trivial symbolic version exists, leave `Formal` blank.
+
 The user welcomes new models for recurring objects with multiple useful
 retrieval directions, such as diagram → name or equation → graph.
 
