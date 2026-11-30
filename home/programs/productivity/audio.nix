@@ -9,5 +9,6 @@
     with pkgs;
     lib.mkIf config.profiles.productivity.enable [
       audacity
+      whisper-cpp-vulkan
     ];
 }
