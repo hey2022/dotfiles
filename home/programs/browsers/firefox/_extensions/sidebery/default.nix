@@ -9,6 +9,7 @@
     sidebar = {
       nav = [
         "tabs"
+        "cp"
         "cs"
         "uiuc"
         "application"
@@ -23,6 +24,13 @@
           type = 2;
           color = "toolbar";
           iconSVG = "icon_tabs";
+        };
+        cp = {
+          name = "CP";
+          id = "cp";
+          type = 2;
+          color = "red";
+          iconSVG = "icon_code";
         };
         cs = {
           name = "CS";
