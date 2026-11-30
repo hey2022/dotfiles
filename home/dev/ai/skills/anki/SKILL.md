@@ -458,6 +458,11 @@ interference, excessive unrelated work, and answer leakage.
 Revise poorly constructed cards when requested, but preserve genuinely
 difficult, well-designed retrieval tasks.
 
+When a card turns out to have a construction flaw, check for the same
+flaw in notes of the same note type that were created around the same
+time. Note IDs are creation timestamps, so nearby IDs usually mean the
+same batch. Offer to fix them together.
+
 Batch compatible writes and check for partial failures. After writing,
 verify generated fronts and backs, including all siblings, for missing or
 unintended cards, answer leakage, broken MathJax, and media references.
