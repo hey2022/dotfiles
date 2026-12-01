@@ -14,8 +14,7 @@ in
       server = {
         enable = true;
         extraArgs = [
-          "--host"
-          "0.0.0.0"
+          "--tailscale-serve"
         ];
       };
       userSettings.providerInstances.deepseek = {
