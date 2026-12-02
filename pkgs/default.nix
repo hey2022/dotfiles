@@ -35,6 +35,7 @@
         pdf-open = pkgs.callPackage ./pdf-open { };
         jujutsu-git-lfs = pkgs.callPackage ./jujutsu-git-lfs { };
         limusic = pkgs.callPackage ./limusic { };
+        lecture = pkgs.callPackage ./lecture { };
       }
       // (import ./anki { inherit (pkgs) callPackage; })
       // (import ./firefox-addons { inherit pkgs; })
