@@ -11,10 +11,10 @@ jujutsu.overrideAttrs rec {
     owner = "jj-vcs";
     repo = "jj";
     rev = "sbarfurth/push-uulvmqxnpmzk";
-    hash = "sha256-RH95COZILuOA4IWjJBRtiMzEB4tragTPTXUfmCFzSTg=";
+    hash = "sha256-AVm5WgCyvmaF4UomT+CPqe/YuGfuxZYgc+obJaGCJfA=";
   };
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit src;
-    hash = "sha256-WZZ0KQkKWEJSDeCeQ4SmFyj6eacoEU9YLeBVjRSlSNI=";
+    hash = "sha256-0Jg8KtMiBtGugbCz5o0XT89EMNpagMCgct+nZ0KUFIc=";
   };
 }
