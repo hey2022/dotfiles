@@ -17,6 +17,7 @@ let
 
   skills = lib.mergeAttrsList [
     (flatten "${inputs.janestreet-agent-skills}")
+    (flatten "${inputs.obsidian-skills}/plugins/obsidian/skills")
     (lib.mapAttrs (_: config.lib.hm.mkFlakeSymlink) (flatten ./skills))
   ];
 in

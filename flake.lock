@@ -1734,6 +1734,22 @@
         "type": "github"
       }
     },
+    "obsidian-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795714998,
+        "narHash": "sha256-OBqGXILvtpMiwe7ErNVeY71j2FCO2mSwNomu0T+4ngU=",
+        "owner": "obsidianmd",
+        "repo": "obsidian-skills",
+        "rev": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "obsidianmd",
+        "repo": "obsidian-skills",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat_3",
@@ -1823,6 +1839,7 @@
         "nixpkgs": "nixpkgs_7",
         "nixpkgs-stable": "nixpkgs-stable",
         "nur": "nur",
+        "obsidian-skills": "obsidian-skills",
         "reshade-shaders": "reshade-shaders",
         "skwd-wall": "skwd-wall",
         "sops-nix": "sops-nix",

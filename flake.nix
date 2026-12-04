@@ -115,6 +115,10 @@
       url = "github:janestreet/agent_skills";
       flake = false;
     };
+    obsidian-skills = {
+      url = "github:obsidianmd/obsidian-skills";
+      flake = false;
+    };
   };
 
   outputs =
