@@ -55,14 +55,14 @@ ls.add_snippets("cpp", {
     ),
     w("d4", {
         t({
-            "const int dx[] = { 0,  1,  0, -1};",
-            "const int dy[] = {-1,  0,  1,  0};",
+            "const int dr[] = {-1,  0,  1,  0};",
+            "const int dc[] = { 0,  1,  0, -1};",
         }),
     }),
     w("d8", {
         t({
-            "const int dx[] = { 0,  1,  1,  1,  0, -1, -1, -1};",
-            "const int dy[] = {-1, -1,  0,  1,  1,  1,  0, -1};",
+            "const int dr[] = {-1, -1,  0,  1,  1,  1,  0, -1};",
+            "const int dc[] = { 0,  1,  1,  1,  0, -1, -1, -1};",
         }),
     }),
     w(
