@@ -707,22 +707,6 @@
         "type": "github"
       }
     },
-    "humanizer": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795114394,
-        "narHash": "sha256-QlDk018RSGwHeLbPGQXSvtFpQTSsD+3pEVdaigTb3zQ=",
-        "owner": "blader",
-        "repo": "humanizer",
-        "rev": "a32f24407364c74c812b43c15926d638bee1e072",
-        "type": "github"
-      },
-      "original": {
-        "owner": "blader",
-        "repo": "humanizer",
-        "type": "github"
-      }
-    },
     "hyprcursor": {
       "inputs": {
         "hyprlang": [
@@ -1824,7 +1808,6 @@
         "flake-parts": "flake-parts_2",
         "git-hooks-nix": "git-hooks-nix_2",
         "home-manager": "home-manager_2",
-        "humanizer": "humanizer",
         "hyprland-scroll-overview": "hyprland-scroll-overview",
         "hyprpolkitagent": "hyprpolkitagent",
         "import-tree": "import-tree",
