@@ -10,11 +10,18 @@ Scope {
     readonly property string ticktickAccessToken: tokenFile.text().trim()
     property bool isTask: true
     property bool showTimer: true
-    property double focusStartTime: -1
-    property double lastContinueTime: -1
-    property double accumulatedFocusTime: 0
-    property int displayTime: 0
+
+    // Focus session shape (ms). Focus time is derived: end - start - pause.
+    property double start: -1 // -1 = no session
+    property double pausedAt: -1 // -1 = running (or no session)
+    property double pause: 0
+    property double adjust: 0 // scroll offset, baked on pause/resume
+    property double now: Date.now()
+
+    readonly property int displayTime: root.start === -1 ? 0 : Math.floor(root.shaped().focus / 1000)
     property int breakTime: 0
+
+    readonly property real wheelSeconds: 60 / 120 // one minute per 120 unit wheel notch
 
     Variants {
         model: Quickshell.screens
@@ -106,7 +113,9 @@ Scope {
 
                 onWheel: wheel => {
                     if (!root.isTask) {
-                        root.breakTime += wheel.angleDelta.y / 2;
+                        root.breakTime += wheel.angleDelta.y * root.wheelSeconds;
+                    } else {
+                        root.scrollFocus(wheel.angleDelta.y * root.wheelSeconds * 1000);
                     }
                 }
             }
@@ -121,16 +130,14 @@ Scope {
         repeat: true
 
         onRunningChanged: {
-            root.trackFocusTiming(running);
-
             if (root.isTask) {
-                root.refreshDisplayTime();
+                root.setFocusRunning(running);
             }
         }
 
         onTriggered: {
             if (root.isTask) {
-                root.refreshDisplayTime();
+                root.now = Date.now();
                 return;
             }
 
@@ -146,9 +153,8 @@ Scope {
         alarmSound.stop();
 
         if (root.isTask) {
-            const end = Date.now();
-            root.refreshDisplayTime(end);
-            root.submitFocus(end);
+            root.now = Date.now();
+            root.submitFocus();
 
             root.breakTime += Math.floor(root.displayTime / 5);
             root.resetFocusTime();
@@ -162,10 +168,8 @@ Scope {
 
             // Running can remain true across the mode switch.
             if (timer.running) {
-                root.trackFocusTiming(true);
+                root.setFocusRunning(true);
             }
-
-            root.refreshDisplayTime();
         }
     }
 
@@ -191,54 +195,111 @@ Scope {
         }
     }
 
-    function trackFocusTiming(running) {
-        if (!root.isTask)
-            return;
+    // The session with the scroll adjustment applied. Positive adjust fills
+    // pause first, then moves start back. Negative adjust adds pause while
+    // running, and moves end back while paused.
+    function shaped() {
+        let start = root.start;
+        let end = root.pausedAt === -1 ? root.now : root.pausedAt;
+        let pause = root.pause;
+        const adjust = root.adjust;
 
-        const now = Date.now();
+        if (adjust >= 0) {
+            const fill = Math.min(adjust, pause);
+            pause -= fill;
+            start -= adjust - fill;
+        } else if (root.pausedAt === -1) {
+            pause -= adjust;
+        } else {
+            end += adjust;
+        }
+
+        return {
+            start: start,
+            end: end,
+            pause: pause,
+            focus: end - start - pause
+        };
+    }
+
+    function commitAdjust() {
+        if (root.start === -1) {
+            return;
+        }
+
+        const session = root.shaped();
+        root.start = session.start;
+        root.pause = session.pause;
+
+        if (root.pausedAt !== -1) {
+            root.pausedAt = session.end;
+        }
+
+        root.adjust = 0;
+    }
+
+    function setFocusRunning(running) {
+        root.now = Date.now();
 
         if (running) {
-            if (root.focusStartTime === -1) {
-                root.focusStartTime = now;
+            if (root.start === -1) {
+                root.start = root.now;
+                root.pausedAt = -1;
+                root.pause = 0;
+                root.adjust = 0;
+            } else if (root.pausedAt !== -1) {
+                root.commitAdjust();
+                root.pause += root.now - root.pausedAt;
+                root.pausedAt = -1;
             }
-
-            if (root.lastContinueTime === -1) {
-                root.lastContinueTime = now;
-            }
-        } else if (root.lastContinueTime !== -1) {
-            root.accumulatedFocusTime += now - root.lastContinueTime;
-            root.lastContinueTime = -1;
+        } else if (root.start !== -1 && root.pausedAt === -1) {
+            root.commitAdjust();
+            root.pausedAt = root.now;
         }
     }
 
-    function activeFocusTime(now = Date.now()) {
-        return root.accumulatedFocusTime + (root.lastContinueTime !== -1 ? now - root.lastContinueTime : 0);
-    }
+    function scrollFocus(delta) {
+        root.now = Date.now();
 
-    function refreshDisplayTime(now = Date.now()) {
-        root.displayTime = Math.floor(root.activeFocusTime(now) / 1000);
+        if (root.start === -1) {
+            if (delta <= 0) {
+                return;
+            }
+
+            root.start = root.now;
+            root.pausedAt = root.now;
+            root.pause = 0;
+            root.adjust = 0;
+        }
+
+        const end = root.pausedAt === -1 ? root.now : root.pausedAt;
+        const baseFocus = end - root.start - root.pause;
+
+        root.adjust = Math.max(-baseFocus, root.adjust + delta);
     }
 
     function resetFocusTime() {
-        root.focusStartTime = -1;
-        root.lastContinueTime = -1;
-        root.accumulatedFocusTime = 0;
-        root.displayTime = 0;
+        root.start = -1;
+        root.pausedAt = -1;
+        root.pause = 0;
+        root.adjust = 0;
     }
 
     function ticktickTimestamp(milliseconds) {
         return new Date(milliseconds).toISOString().replace(/\.\d{3}Z$/, "+0000");
     }
 
-    function submitFocus(end = Date.now()) {
-        if (root.focusStartTime === -1)
+    function submitFocus() {
+        if (root.start === -1) {
             return;
+        }
 
-        const activeFocusTime = root.activeFocusTime(end);
-        const duration = Math.floor(activeFocusTime / 1000);
+        const session = root.shaped();
+        const duration = Math.floor(session.focus / 1000);
 
-        if (duration <= 0)
+        if (duration <= 0) {
             return;
+        }
 
         if (!root.ticktickAccessToken) {
             console.warn("TickTick access token is missing; focus was not uploaded");
@@ -247,10 +308,10 @@ Scope {
 
         const payload = {
             type: 1,
-            startTime: root.ticktickTimestamp(root.focusStartTime),
-            endTime: root.ticktickTimestamp(end),
+            startTime: root.ticktickTimestamp(session.start),
+            endTime: root.ticktickTimestamp(session.end),
             duration: duration,
-            pauseDuration: Math.max(0, Math.floor((end - root.focusStartTime - activeFocusTime) / 1000))
+            pauseDuration: Math.floor(session.pause / 1000)
         };
 
         const xhr = new XMLHttpRequest();
@@ -260,8 +321,9 @@ Scope {
         xhr.setRequestHeader("Content-Type", "application/json");
 
         xhr.onreadystatechange = function () {
-            if (xhr.readyState !== XMLHttpRequest.DONE)
+            if (xhr.readyState !== XMLHttpRequest.DONE) {
                 return;
+            }
 
             if (xhr.status >= 200 && xhr.status < 300) {
                 console.log("TickTick focus recorded");
