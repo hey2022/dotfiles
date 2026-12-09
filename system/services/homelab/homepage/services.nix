@@ -33,11 +33,6 @@ in
 {
   services.homepage-dashboard.services = {
     services = {
-      buildbot = mkService {
-        name = "buildbot";
-        serviceName = "buildbot-nix.master";
-        icon = null;
-      };
       karakeep = mkService {
         name = "karakeep";
         widget = {

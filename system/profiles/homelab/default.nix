@@ -51,10 +51,6 @@ in
   };
   config = lib.mkIf cfg.enable {
     services = {
-      buildbot-nix = {
-        master.enable = true;
-        worker.enable = true;
-      };
       caddy.enable = true;
       glance.enable = true;
       grafana.enable = true;
