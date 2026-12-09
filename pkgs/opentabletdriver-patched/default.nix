@@ -7,7 +7,7 @@
 let
   bluetooth-patch = fetchpatch2 {
     url = "https://patch-diff.githubusercontent.com/raw/OpenTabletDriver/OpenTabletDriver/pull/4672.diff";
-    hash = "sha256-0Jsjwl0iHnN9gm/O5UZsMM19PYk+kSn3fi7mwqrHLIY=";
+    hash = "sha256-MA8vIT/iIVU7U0Qm5jIMBVmgh3yu8x0BkFNz0UtYOdA=";
   };
 in
 opentabletdriver.overrideAttrs (oldAttrs: {
