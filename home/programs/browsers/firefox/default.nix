@@ -78,7 +78,6 @@ in
               sponsorblock
               translate-web-pages
               ublock-origin
-              violentmonkey
               yomitan
               zotero-connector
             ];
