@@ -187,6 +187,65 @@ Scope {
     }
 
     FileView {
+        id: stateFile
+        path: Quickshell.statePath("flowtime.json")
+        blockLoading: true
+        printErrors: false
+    }
+
+    Timer {
+        interval: 60 * 1000
+        running: true
+        repeat: true
+        onTriggered: root.saveState()
+    }
+
+    Component.onCompleted: root.loadState()
+    Component.onDestruction: root.saveState()
+
+    function saveState() {
+        stateFile.setText(JSON.stringify({
+            savedAt: Date.now(),
+            isTask: root.isTask,
+            breakTime: root.breakTime,
+            start: root.start,
+            pausedAt: root.pausedAt,
+            pause: root.pause,
+            adjust: root.adjust
+        }));
+    }
+
+    function loadState() {
+        const text = stateFile.text();
+
+        if (!text) {
+            return;
+        }
+
+        let state;
+        try {
+            state = JSON.parse(text);
+        } catch (e) {
+            console.warn("Flowtime state is unreadable; starting fresh:", e);
+            return;
+        }
+
+        root.isTask = state.isTask;
+        root.breakTime = state.breakTime;
+        root.start = state.start;
+        root.pause = state.pause;
+        root.adjust = state.adjust;
+
+        if (state.start !== -1 && state.pausedAt === -1) {
+            root.pausedAt = state.savedAt;
+        } else {
+            root.pausedAt = state.pausedAt;
+        }
+
+        root.now = Date.now();
+    }
+
+    FileView {
         id: tokenFile
 
         path: {
