@@ -5,7 +5,6 @@
   # Can convert json to nix with
   # nix eval --expr "builtins.fromJSON ''$(wl-paste)''"
   settings."{3c078156-979c-498b-8990-85f7987dd929}".settings = {
-    "sidebarCSS" = builtins.readFile ./style.css;
     sidebar = {
       nav = [
         "tabs"

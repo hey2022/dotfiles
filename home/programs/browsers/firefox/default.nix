@@ -7,13 +7,17 @@
 }:
 let
   profile = "default";
+  ultimaDefaults =
+    let
+      collect = lib.concatMap (o: if o ? options then collect o.options else lib.optional (o ? pref) o);
+      prefs = collect (lib.importJSON "${inputs.ff-ultima}/ucc.json").options;
+    in
+    # listToAttrs keeps the first occurrence of duplicated prefs
+    lib.listToAttrs (map (o: lib.nameValuePair o.pref (o.on or false)) prefs);
 in
 {
   imports = [ ./_extensions ];
   programs.firefox = {
-    package = pkgs.firefox.override {
-      extraPrefsFiles = [ "${inputs.ff-ultima}/userchromejs/firefox/config.js" ];
-    };
     configPath = "${config.xdg.configHome}/mozilla/firefox";
     languagePacks = [
       "en-GB"
@@ -29,17 +33,22 @@ in
           "https://s.dunkirk.sh"
         ];
       };
-      ExtensionSettings = {
-        "userChromeCompanion@soulhotel.net" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/userchrome-companion";
-          installation_mode = "force_installed";
-        };
-      };
     };
     nativeMessagingHosts = [ pkgs.keepassxc ];
     profiles.${profile} = {
       isDefault = true;
-      settings = {
+      settings = ultimaDefaults // {
+        # FF Ultima overrides
+        "ultima.sidebery.autohide" = false;
+        "ultima.theme.default" = false;
+        "ultima.theme.catppuccin" = true;
+        "ultima.urlbar.float" = false;
+        "ultima.urlbar.hide.tracking-protection-icon" = false;
+
+        # Undo FF Ultima's old first-run prefs: remote debugging without a prompt
+        "devtools.debugger.remote-enabled" = false;
+        "devtools.debugger.prompt-connection" = true;
+
         "browser.tabs.closeWindowWithLastTab" = false;
         "extensions.autoDisableScopes" = 0;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
@@ -49,7 +58,11 @@ in
         ${builtins.readFile "${inputs.firefox-ui-fix}/user.js"}
       '';
       userChrome = config.lib.hm.mkFlakeSymlink ./userChrome.css;
-      userContent = config.lib.hm.mkFlakeSymlink ./userContent.css;
+      # Don't use mkFlakeSymlink since Firefox follows the link, so relative @imports would resolve from dotfiles directory
+      userContent = ''
+        @import url("${inputs.firefox-ui-fix}/userContent.css");
+        @import url("${inputs.ff-ultima}/userContent.css");
+      '';
       extensions =
         let
           importExtension = path: import path { inherit inputs pkgs; };
@@ -93,9 +106,6 @@ in
       };
       "${config.programs.firefox.configPath}/${profile}/chrome/ff-ultima" = {
         source = inputs.ff-ultima;
-      };
-      "${config.programs.firefox.configPath}/${profile}/chrome/userchromejs" = {
-        source = "${inputs.ff-ultima}/userchromejs";
       };
     };
   };
