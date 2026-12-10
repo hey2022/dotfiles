@@ -73,7 +73,6 @@ in
             packages = with pkgs.nur.repos.rycee.firefox-addons; [
               darkreader
               keepassxc-browser
-              libredirect
               refined-github
               sponsorblock
               translate-web-pages
