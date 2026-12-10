@@ -74,7 +74,6 @@ in
               darkreader
               keepassxc-browser
               refined-github
-              sponsorblock
               translate-web-pages
               ublock-origin
               yomitan
