@@ -9,7 +9,7 @@ bind("CTRL + P", function()
     hl.timer(function()
         hl.dispatch(hl.dsp.dpms({ action = "disable" }))
     end, { timeout = 500, type = "oneshot" })
-end)
+end, { locked = true })
 
 -- https://github.com/hyprwm/Hyprland/discussions/14380#discussioncomment-17734370
 bind("F", function()
