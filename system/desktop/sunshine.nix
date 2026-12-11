@@ -3,7 +3,6 @@
 {
   services.sunshine = {
     enable = true;
-    capSysAdmin = true;
     settings = {
       global_prep_cmd =
         let
