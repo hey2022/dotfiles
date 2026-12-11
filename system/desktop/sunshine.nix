@@ -14,6 +14,10 @@
             do = "${brightnessctl} -s set 0";
             undo = "${brightnessctl} -r";
           }
+          {
+            do = "";
+            undo = "noctalia msg session lock";
+          }
         ];
     };
   };
