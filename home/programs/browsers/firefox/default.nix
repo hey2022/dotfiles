@@ -63,6 +63,7 @@ in
 
         "browser.tabs.closeWindowWithLastTab" = false;
         "extensions.autoDisableScopes" = 0;
+        "privacy.sanitize.sanitizeOnShutdown" = true;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
       preConfig = ''
