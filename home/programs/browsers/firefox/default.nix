@@ -34,7 +34,10 @@ in
           "https://s.dunkirk.sh"
         ];
       };
-      Extensions.Locked = [ "leechblockng@proginosko.com" ];
+      Extensions.Locked = [
+        "leechblockng@proginosko.com"
+        "uBlock0@raymondhill.net"
+      ];
     };
     nativeMessagingHosts = [ pkgs.keepassxc ];
     profiles.${profile} = {
