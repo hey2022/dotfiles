@@ -29,6 +29,7 @@ in
         Allow = [
           "http://127.0.0.1"
           "http://localhost"
+          "https://app.element.io"
           "https://devdocs.io"
           "https://s.dunkirk.sh"
         ];
