@@ -12,7 +12,7 @@ let
       label = "Idle";
     };
     "inhibit-lid-sleep" = {
-      what = "handle-lid-switch:sleep";
+      what = "handle-lid-switch:idle";
       emoji = "💻";
       label = "Lid";
     };
