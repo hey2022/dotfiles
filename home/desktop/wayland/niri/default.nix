@@ -14,7 +14,6 @@ in
       configFile = config.lib.hm.mkFlakeSymlink ./config.kdl;
     };
     programs = {
-      espanso-config.enable = true;
       foot.enable = true;
       rofi.enable = true;
       waybar.enable = true;

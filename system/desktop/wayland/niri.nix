@@ -15,7 +15,6 @@ in
       ydotool.enable = true;
     };
     services = {
-      espanso.enable = true;
       gnome.gnome-keyring.enable = false;
     };
     environment.systemPackages = with pkgs; [

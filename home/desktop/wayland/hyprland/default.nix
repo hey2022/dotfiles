@@ -59,7 +59,6 @@ in
       thunar
     ];
     programs = {
-      espanso-config.enable = true;
       foot.enable = true;
       noctalia.enable = true;
       uwsm.enable = true;
