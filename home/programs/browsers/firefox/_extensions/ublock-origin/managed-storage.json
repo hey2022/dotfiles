@@ -29,7 +29,7 @@
         "CHN-0",
         "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt",
         "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn/hosts",
-        "https://raw.githubusercontent.com/hey2022/filterlist/main/filterlist.txt"
+        "https://raw.githubusercontent.com/hey2022/dotfiles/main/home/programs/browsers/firefox/_extensions/ublock-origin/filterlist.txt"
       ]
     }
   }
