@@ -39,6 +39,16 @@ in
         "uBlock0@raymondhill.net"
       ];
       PasswordManagerEnabled = false;
+      ExtensionSettings =
+        lib.genAttrs
+          [
+            "uBlock0@raymondhill.net"
+            "leechblockng@proginosko.com"
+            "{3c078156-979c-498b-8990-85f7987dd929}" # Sidebery
+          ]
+          (_: {
+            private_browsing = true;
+          });
     };
     nativeMessagingHosts = [ pkgs.keepassxc ];
     profiles.${profile} = {
