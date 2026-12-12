@@ -61,10 +61,6 @@ in
         "ultima.urlbar.float" = false;
         "ultima.urlbar.hide.tracking-protection-icon" = false;
 
-        # Undo FF Ultima's old first-run prefs: remote debugging without a prompt
-        "devtools.debugger.remote-enabled" = false;
-        "devtools.debugger.prompt-connection" = true;
-
         "browser.tabs.closeWindowWithLastTab" = false;
         "extensions.autoDisableScopes" = 0;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
