@@ -4,7 +4,7 @@
 }:
 
 anki-utils.buildAnkiAddon (finalAttrs: {
-  pname = "empty-cards-shortcut";
+  pname = "personal";
   version = "0.1.0";
   src = ./.;
   passthru.updateScript = nix-update-script { };
