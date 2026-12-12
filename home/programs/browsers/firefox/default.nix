@@ -38,6 +38,7 @@ in
         "leechblockng@proginosko.com"
         "uBlock0@raymondhill.net"
       ];
+      PasswordManagerEnabled = false;
     };
     nativeMessagingHosts = [ pkgs.keepassxc ];
     profiles.${profile} = {
