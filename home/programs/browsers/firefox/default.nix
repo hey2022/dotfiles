@@ -34,6 +34,7 @@ in
           "https://s.dunkirk.sh"
         ];
       };
+      Extensions.Locked = [ "leechblockng@proginosko.com" ];
     };
     nativeMessagingHosts = [ pkgs.keepassxc ];
     profiles.${profile} = {
@@ -66,7 +67,7 @@ in
       '';
       extensions =
         let
-          importExtension = path: import path { inherit inputs pkgs; };
+          importExtension = path: import path { inherit inputs pkgs lib; };
         in
         lib.mkMerge [
           {
@@ -81,6 +82,7 @@ in
               zotero-connector
             ];
           }
+          (importExtension ./_extensions/leechblock/default.nix)
           (importExtension ./_extensions/sidebery/default.nix)
           (importExtension ./_extensions/violentmonkey/default.nix)
         ];
