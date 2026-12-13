@@ -75,6 +75,7 @@ in
       userContent = ''
         @import url("${inputs.firefox-ui-fix}/userContent.css");
         @import url("${inputs.ff-ultima}/userContent.css");
+        @import url("${./_extensions/sidebery/userContent.css}");
       '';
       extensions =
         let

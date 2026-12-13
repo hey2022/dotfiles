@@ -1,0 +1,7 @@
+/* FF Ultima flattens Sidebery bookmarks; restore Sidebery's default indent */
+@-moz-document regexp("moz-extension://.*/sidebar/sidebar.html")
+{
+  #root.root {
+    --bookmarks-indent: 12px !important;
+  }
+}
