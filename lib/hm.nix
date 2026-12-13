@@ -5,11 +5,8 @@
   ...
 }:
 {
-  config.lib.hm = {
-    mkFlakeSymlink =
-      path:
-      config.lib.file.mkOutOfStoreSymlink (
-        config.home.dotfiles + lib.removePrefix (toString inputs.self) (toString path)
-      );
+  config.lib.hm = rec {
+    flakePath = path: config.home.dotfiles + lib.removePrefix (toString inputs.self) (toString path);
+    mkFlakeSymlink = path: config.lib.file.mkOutOfStoreSymlink (flakePath path);
   };
 }
