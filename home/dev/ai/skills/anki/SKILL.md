@@ -376,7 +376,12 @@ the denominator and briefly say why. Show the exact Anki note type on every
 draft, even when it is unchanged from the previous draft.
 
 Show the exact wording of each proposed card. For AnKing, show the exact
-cloze text once, preserving wording, line breaks, and cloze numbers. If the
+cloze text once, preserving wording, line breaks, and cloze numbers.
+Render drafts so they read like the card: write them as Markdown with math
+in `$…$`, mark each cloze visibly (e.g. bold with its number, **[c1: …]**),
+and use plain lists for steps. Never show drafts as raw HTML/LaTeX in code
+blocks; the user can't read unrendered math quickly. Show the raw field
+HTML only when the user asks for it. If the
 note generates multiple cards, list what each cloze tests (e.g., `c1`:
 term → definition; `c2`: definition → term). Show separate front/back
 previews only if requested; preserve the same note text across siblings and
