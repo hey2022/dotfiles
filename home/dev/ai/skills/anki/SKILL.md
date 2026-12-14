@@ -331,7 +331,11 @@ Select worthwhile retrieval tasks at multiple levels, including:
   constructing them is itself a meaningful performance task.
 
 If two cards test the same thing, keep one and move useful detail into
-Extra. Don't turn every exchange into a card or aim for a fixed count.
+Extra. Merge special cases into one general card only when each follows
+trivially from the general rule (like `n % 2 == 0` instead of listing
+`n == 0`, `n == 2`, …). Keep a special case as its own card when deriving
+it takes real work, so remembering the result saves time. Don't turn every
+exchange into a card or aim for a fixed count.
 
 Whenever this skill is used to create or revise cards, show drafts using the
 one-at-a-time review below and get approval before writing to Anki. This
