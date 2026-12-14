@@ -396,8 +396,9 @@ Save feedback for future sessions only when the user asks.
 
 ### Supporting examples
 
-When a short example would help the user recognize when knowledge applies,
-include a concise example-form cue in Extra. Prefer examples illustrating
+When a short example would help the user recognize when knowledge applies
+or recover the idea after a long gap, include a concise example-form cue in
+Extra. Prefer examples illustrating
 the retrieval target rather than unrelated worked problems.
 
 Do not create an additional scheduled card merely to include an example.
