@@ -176,6 +176,14 @@ Both of these work:
 - MathJax inside the cloze: `{{c1::\(a+b\)}}`
 - MathJax outside the cloze: `\(a+b={{c1::c}}\)`
 
+One-by-one notes are the exception: their reveal script breaks on a cloze
+inside MathJax. In notes with `One by one` set, keep every cloze outside
+MathJax and give the hidden part its own MathJax, with the visible cue in a
+separate MathJax span:
+
+- One-by-one safe: `\(x=\) {{c1::\(r\cos\theta\)}}`
+- One-by-one unsafe: `\(x={{c1::r\cos\theta}}\)`
+
 Within clozed MathJax, adjacent TeX closing braces can be read as the
 cloze terminator. Insert harmless whitespace between those braces:
 
