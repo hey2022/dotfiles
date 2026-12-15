@@ -62,6 +62,7 @@ bind("ESCAPE", exec(ipc .. "panel-toggle control-center"))
 bind("SHIFT + ESCAPE", exec(ipc .. " panel-toggle session"))
 
 bind("C", exec(ipc .. " panel-toggle clipboard"))
+bind("SHIFT + C", exec("clip-drag", { toggle = true, program = "ripdrag" }))
 bind("N", exec(ipc .. " panel-toggle notification"))
 bind("SHIFT + comma", exec(ipc .. "settings-toggle"))
 hl.bind("ALT + Tab", exec(ipc .. "window-switcher"))

@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  pkgs-local,
   ...
 }:
 let
@@ -57,6 +58,7 @@ in
     home.packages = with pkgs; [
       grimblast
       thunar
+      pkgs-local.clip-drag
     ];
     programs = {
       foot.enable = true;
