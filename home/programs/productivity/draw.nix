@@ -6,5 +6,10 @@
 }:
 
 {
-  home.packages = lib.mkIf config.profiles.productivity.enable [ pkgs.xournalpp ];
+  home.packages =
+    with pkgs;
+    lib.mkIf config.profiles.productivity.enable [
+      rnote
+      xournalpp
+    ];
 }
