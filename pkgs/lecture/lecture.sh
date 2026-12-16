@@ -8,8 +8,8 @@ usage() {
   cat >&2 <<USAGE
 usage:
   lecture record [NAME]       record the default mic to NAME.flac (default: lecture_DATE.flac)
-  lecture transcribe FILE     transcribe with whisper to FILE.txt
-  lecture archive FILE        convert to 32k Opus as FILE.opus
+  lecture transcribe FILE...  transcribe with whisper to FILE.txt
+  lecture archive FILE...     convert to 32k Opus as FILE.opus
 USAGE
   exit 1
 }
@@ -30,13 +30,17 @@ record() {
 }
 
 transcribe() {
-  [ "$#" -eq 1 ] || usage
-  whisper-cli -m "$model" -otxt -of "${1%.*}" -f "$1"
+  [ "$#" -gt 0 ] || usage
+  for f in "$@"; do
+    whisper-cli -m "$model" -otxt -of "${f%.*}" -f "$f"
+  done
 }
 
 archive() {
-  [ "$#" -eq 1 ] || usage
-  ffmpeg -i "$1" -b:a 32k "${1%.*}.opus"
+  [ "$#" -gt 0 ] || usage
+  for f in "$@"; do
+    ffmpeg -i "$f" -b:a 32k "${f%.*}.opus"
+  done
 }
 
 cmd="${1:-}"
