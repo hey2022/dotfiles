@@ -354,7 +354,7 @@ procedures live on their own cards. If one line keeps failing, add a
 component card for it.
 
 Whenever this skill is used to create or revise cards, show drafts using the
-one-at-a-time review below and get approval before writing to Anki. This
+draft review by shape below and get approval before writing to Anki. This
 applies to standalone requests, single cards, batches, and follow-ups.
 Requests like “create a card” or “add those definitions” still enter draft
 review. Proceed directly if the user explicitly asks to skip drafts or
@@ -375,43 +375,99 @@ standard knowledge without claiming that its wording or notation matches
 the course exactly. Preserve course context tags when the user has
 established that context.
 
-### One-at-a-time draft review
+### Draft review by shape
 
-Start with one representative note. Prefix every draft with `[i/n]`, where
-`i` is the current note and `n` is the number of notes currently planned for
-this batch. Count a note with sibling cards once. If the plan changes, update
-the denominator and briefly say why. Show the exact Anki note type on every
-draft, even when it is unchanged from the previous draft.
+Group the planned notes by shape: note type plus card structure (e.g.
+single-fact cloze, definition cloze, list, multi-row table, one-by-one,
+two-way cloze, Historical ID, edit to an existing note, suspend/unsuspend).
+Notes of the same shape share formatting decisions, so feedback on one
+draft usually applies to the rest of its shape, and sometimes beyond it.
 
-Show the exact wording of each proposed card. For AnKing, show the exact
-cloze text once, preserving wording, line breaks, and cloze numbers.
-Render drafts so they read like the card: write them as Markdown with math
-in `$…$`, mark each cloze visibly (e.g. bold with its number, **[c1: …]**),
-and use plain lists for steps. Never show drafts as raw HTML/LaTeX in code
-blocks; the user can't read unrendered math quickly. Show the raw field
-HTML only when the user asks for it. If the
-note generates multiple cards, list what each cloze tests (e.g., `c1`:
-term → definition; `c2`: definition → term). Show separate front/back
-previews only if requested; preserve the same note text across siblings and
-change only which part is hidden. For other models, show only the cards the
-populated fields and live templates will generate. Show Extra only when it
-matters. Do not write to Anki during the review.
+**Sets.** Show 3–5 drafts at once. Fill the slots in this order:
 
-- **Comment:** Revise the current draft and apply the feedback to other
-  drafts where it fits. Keep topic-specific feedback scoped to that topic.
-  A material change to an approved cue, tested answer, or set of sibling
-  cards voids its individual approval; show the revision for reapproval.
-- **Approve:** Keep the draft and show the next one. Pick a different example
-  that tests whether the feedback carries over. Write the batch once all
-  drafts are approved.
-- **Accept all:** Stop previewing, finish the rest of the current batch using
-  the feedback so far, and write the whole batch.
+1. **Revision:** revisions of drafts the user commented on, but only for judgment
+   comments (vague, stylistic, interpretive) or when the change was
+   material. For mechanical comments, confirm the change in one line
+   instead (e.g. "Dates moved to Extra on 7 notes") and use no slot.
+1. **Propagation check:** for each change that has just settled, one affected
+   note (see Propagating feedback). Finishing the check on a change comes
+   before opening new shapes, so feedback is verified while it's fresh.
+   Only one per change, so a far-reaching change can't crowd out new
+   shapes; further affected notes compete as risk samples.
+1. **New shape:** one representative from each shape not yet approved, picking its most
+   typical member.
+1. **Risk sample:** remaining slots go to the unseen notes most likely to draw a comment,
+   from any shape: affected notes not yet shown, unverified answers,
+   unusual length or structure, judgment calls (planned changes to notes
+   already in the user's collection, interpretive claims), and notes least
+   like the approved examples. A note that differs from an approved
+   example only in its fact, with none of these risks, is already covered
+   by that approval; don't spend a slot on it.
 
-For new notes, batch-create them with `inbox`, even if approved in chat.
-When reviewing existing notes, use the current notes as drafts and show
-revisions in chat. Apply the approved changes in place at the end and verify
-the resulting cards. Leave other notes and existing inbox status unchanged
-unless the user asks otherwise.
+**Propagating feedback.** An "affected note" is any other note the change
+touched. Usually that is the same shape, but some comments cut across
+shapes (e.g. "no dates in clozes" touches single-fact, list, and table
+notes alike); apply them wherever they fit, while topic-specific feedback
+stays with its topic. Mistakes happen more often when applying a change to
+other notes than in the revised draft itself, so show affected notes once
+the change is settled:
+
+- **Mechanical comment:** apply it everywhere it fits right away and confirm
+  in one line in the message (no slot). It is settled immediately; take a
+  propagation-check slot in the next set only if applying it required a judgment call
+  on some note (e.g. a date that is context rather than the answer), and
+  show that note. If it applied uniformly, the one-line confirmation is
+  enough.
+- **Judgment comment:** re-show only the revised draft (as a revision) and hold the
+  change for other notes. It settles when the user approves the revision;
+  then apply it wherever it fits and show one affected note as a propagation check in
+  the next set.
+
+A comment on an affected note is handled like any other comment. If it
+refines the earlier change rather than adding a new one, re-apply the
+refined version to every note the earlier change touched, including the
+draft where it started (A → A' then B → B'' means A becomes A'' too), then
+check one of them as a propagation check. Chains narrow toward edge cases and end quickly.
+
+**Label** each draft `[i/n] · <note type> · <shape> (k like this)`: `i/n`
+counts notes shown out of the batch total (a note with sibling cards counts
+once), and `k` is how many notes in the batch share the shape, i.e. how far
+feedback on it reaches. If the plan changes, update `n` and briefly say why.
+On the next line, state which slot rule selected the draft and why, e.g.
+`Propagation check · no-dates fix`, `Risk sample · unverified answer`,
+`Risk sample · changes one of your existing notes`, `New shape · first list card`. A
+single newline doesn't render as a break in Markdown, so separate the two
+lines with a blank line or a trailing backslash.
+
+**Rendering.** Show the exact wording of each proposed card. For AnKing,
+show the exact cloze text once, preserving wording, line breaks, and cloze
+numbers. Render drafts so they read like the card: Markdown with math in
+`$…$`, each cloze marked visibly (e.g. bold with its number, **[c1: …]**),
+and plain lists for steps. Never show drafts as raw HTML/LaTeX in code
+blocks; show raw field HTML only when asked. If a note generates multiple
+cards, list what each cloze tests (e.g. `c1`: term → definition; `c2`:
+definition → term). For other models, show only the cards the populated
+fields and live templates will generate. Show Extra only when it matters.
+
+**Responses:**
+
+- **Comment:** Revise the draft and apply the feedback across its shape. A
+  material change to an approved cue, tested answer, or set of sibling cards
+  voids that approval.
+- **Approve:** The shape's format is settled; its unseen members appear only
+  as risk samples.
+- **Accept <shape>:** Write the rest of that shape without further previews.
+- **Accept all:** Stop previewing and write everything remaining using the
+  feedback so far.
+
+Use one draft at a time only when 5 or fewer notes remain or when re-showing
+a single revision.
+
+**Writing.** Do not write to Anki during review. Batch-create new notes with
+`inbox`, even if approved in chat. When reviewing existing notes, use the
+current notes as drafts and show revisions in chat; apply the approved
+changes in place at the end and verify the resulting cards. Leave other
+notes and existing inbox status unchanged unless the user asks otherwise.
 
 Save feedback for future sessions only when the user asks.
 
