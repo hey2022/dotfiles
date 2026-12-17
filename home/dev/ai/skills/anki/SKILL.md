@@ -449,6 +449,13 @@ cards, list what each cloze tests (e.g. `c1`: term → definition; `c2`:
 definition → term). For other models, show only the cards the populated
 fields and live templates will generate. Show Extra only when it matters.
 
+**Accept-all summary.** End every set with one line stating what "accept
+all" would leave unreviewed: counts for format risk (structure, length, or
+layout unlike any approved draft) and content risk (answers not confirmed
+by course material or another source), each followed by a short label for
+the kind of notes, e.g. "4 format risk (multi-part theorems)".
+Don't list or describe individual notes; the next set shows them.
+
 **Responses:**
 
 - **Comment:** Revise the draft and apply the feedback across its shape. A
