@@ -28,7 +28,7 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [ deepseek-harness ];
     programs = {
-      claude-code.enable = true;
+      claude-code.enable = config.host.location != "china";
       codex.enable = true;
       opencode.enable = true;
       t3code.enable = true;
@@ -38,10 +38,12 @@ in
       (lib.mapAttrs' (
         name: source: lib.nameValuePair ".agents/skills/${name}" { inherit source; }
       ) skills)
-      (lib.mapAttrs' (
-        name: source:
-        lib.nameValuePair "${config.programs.claude-code.configDir}/skills/${name}" { inherit source; }
-      ) skills)
+      (lib.mkIf config.programs.claude-code.enable (
+        lib.mapAttrs' (
+          name: source:
+          lib.nameValuePair "${config.programs.claude-code.configDir}/skills/${name}" { inherit source; }
+        ) skills
+      ))
       { ".agents/AGENTS.md".source = config.lib.hm.mkFlakeSymlink ./AGENTS.md; }
     ];
   };
