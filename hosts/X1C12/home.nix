@@ -10,7 +10,10 @@
     homeDirectory = "/home/yiheng";
     stateVersion = "25.11";
   };
-  host.laptop = true;
+  host = {
+    laptop = true;
+    location = "china";
+  };
 
   profiles = {
     gaming = {

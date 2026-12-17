@@ -30,7 +30,10 @@ in
   time.timeZone = "America/Chicago";
   system.stateVersion = "25.11";
 
-  host.laptop = true;
+  host = {
+    laptop = true;
+    location = "china";
+  };
   fileSystems = {
     "/".options = [ "compress=zstd" ];
     "/home".options = [ "compress=zstd" ];
