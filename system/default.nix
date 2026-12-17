@@ -47,6 +47,11 @@
         default = true;
         description = "Whether the host is a desktop";
       };
+      location = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = "Country where the host is used, as a lowercase name";
+      };
     };
   };
   config = {
