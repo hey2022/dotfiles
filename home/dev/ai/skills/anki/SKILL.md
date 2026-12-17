@@ -345,13 +345,15 @@ trivially from the general rule (like `n % 2 == 0` instead of listing
 it takes real work, so remembering the result saves time. Don't turn every
 exchange into a card or aim for a fixed count.
 
-**Decision cards.** When several known methods compete for the same kind of
-problem (which theorem, which coordinates, which test), make one one-by-one
-AnKing card listing each situation as a visible cue with its method in a
-cloze. Keep the options together: the card trains choosing between them,
-which separate cards can't. Keep each line's answer short; the full
-procedures live on their own cards. If one line keeps failing, add a
-component card for it.
+**Decision cards.** When a few methods or results are easily confused
+because they fit similar-looking problems (Green's vs. Stokes vs.
+divergence theorem, which convergence test), make one one-by-one AnKing
+card listing each situation as a visible cue with its method in a cloze.
+Keeping them together trains telling them apart, which separate cards
+can't. Keep each line's answer short; the full procedures live on their
+own cards. If one line keeps failing, add a component card for it.
+Methods that nothing is confused with, or tasks that name their own
+method ("prove f is injective"), don't need a decision card.
 
 Whenever this skill is used to create or revise cards, show drafts using the
 draft review by shape below and get approval before writing to Anki. This
