@@ -18,10 +18,19 @@
     };
     addons = with pkgs.ankiAddons; [
       anki-connect
-      (anki-contanki.withConfig {
-        config = lib.importJSON ./config/contanki.json;
-        userFiles = ./user-files/anki-contanki;
-      })
+      (
+        (anki-contanki.overrideAttrs (old: {
+          postPatch = (old.postPatch or "") + ''
+            substituteInPlace contanki.py \
+              --replace-fail 'if axis not in self.profile.axes_bindings.items():' 'if axis not in self.profile.axes_bindings:' \
+              --replace-fail 'if any(axes) and not self.quick_select.is_shown:' 'if axes and not self.quick_select.is_shown:'
+          '';
+        })).withConfig
+          {
+            config = lib.importJSON ./config/contanki.json;
+            userFiles = ./user-files/anki-contanki;
+          }
+      )
       review-heatmap
       (fsrs4anki-helper.withConfig {
         config = lib.importJSON ./config/fsrs-helper.json;
