@@ -27,7 +27,7 @@ in
       ethernet.macAddress = spoofed-mac-address;
     };
   };
-  time.timeZone = "America/Chicago";
+  time.timeZone = "Asia/Shanghai";
   system.stateVersion = "25.11";
 
   host = {
