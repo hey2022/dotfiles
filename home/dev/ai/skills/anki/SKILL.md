@@ -483,10 +483,11 @@ Save feedback for future sessions only when the user asks.
 
 ### Supporting examples
 
-When a short example would help the user recognize when knowledge applies
-or recover the idea after a long gap, include a concise example-form cue in
-Extra. Prefer examples illustrating
-the retrieval target rather than unrelated worked problems.
+Use Extra for a concise example or a plain-language explanation of an
+unfamiliar prerequisite when it helps the user understand the tested answer,
+recognize when it applies, or recover the idea after a long gap. Choose
+examples that directly illustrate the retrieval target. Leave Extra blank
+when the answer stands on its own and there is nothing useful to add.
 
 Do not create an additional scheduled card merely to include an example.
 
