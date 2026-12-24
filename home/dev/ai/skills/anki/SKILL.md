@@ -465,7 +465,7 @@ Don't list or describe individual notes; the next set shows them.
   voids that approval.
 - **Approve:** The shape's format is settled; its unseen members appear only
   as risk samples.
-- **Accept <shape>:** Write the rest of that shape without further previews.
+- **Approve batch:** Approve the drafts shown in the current batch.
 - **Accept all:** Stop previewing and write everything remaining using the
   feedback so far.
 
