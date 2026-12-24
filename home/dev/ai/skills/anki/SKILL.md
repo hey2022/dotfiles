@@ -461,14 +461,19 @@ Don't list or describe individual notes; the next set shows them.
 
 **Responses:**
 
-- **Comment:** Revise the draft and apply the feedback across its shape. A
-  material change to an approved cue, tested answer, or set of sibling cards
-  voids that approval.
-- **Approve:** The shape's format is settled; its unseen members appear only
-  as risk samples.
-- **Approve batch:** Approve the drafts shown in the current batch.
-- **Accept all:** Stop previewing and write everything remaining using the
-  feedback so far.
+- **Numbered feedback:** Treat the other drafts shown in the current set as
+  approved unless the user gives broader feedback or says otherwise. Carry
+  the commented drafts forward for revision using the slot rules above.
+  Apply broader feedback to all affected drafts and show material revisions
+  through the same rules.
+- **Next:** Approve the drafts shown in the current set and continue to the
+  next set. If review is complete, apply the approved changes.
+- **Accept all:** Finish the current review and write all remaining in-scope
+  notes or edits using the feedback so far, including unseen drafts.
+
+Approval of a representative draft settles its shape's format. Unseen
+members of that shape appear only as risk samples. A material change to an
+approved cue, tested answer, or set of sibling cards voids that approval.
 
 Use one draft at a time only when 5 or fewer notes remain or when re-showing
 a single revision.
