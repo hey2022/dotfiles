@@ -81,7 +81,8 @@ specialized model better fits the intended task.
 
 Use concise cue → clozed answer formats.
 
-For a definition requiring only forward recall:
+Use the bidirectional format below by default for terminology. When only
+forward recall is useful, use:
 
 ```html
 [Term]<br>
@@ -124,9 +125,11 @@ that are helpful but not needed to answer.
 
 ### Bidirectional recall
 
-Use both directions only when each is useful and independently assessable.
-For bidirectional term–definition recall in `AnKing`, use one note with
-separate clozes:
+For terminology cards, default to term → definition and definition → term
+when the definition clearly identifies the term without giving it away.
+Keep the card forward-only if the definition fits multiple distinct
+concepts or naming the term is not useful. Accept equivalent names and
+common abbreviations. In `AnKing`, use one note with separate clozes:
 
 ```html
 {{c2::[Term]}}<br>
@@ -136,14 +139,11 @@ separate clozes:
 - `c1`: Term → Definition.
 - `c2`: Definition → Term.
 
-For each definition, decide explicitly whether recognizing the term from
-its description is worth practicing. Reverse it only if the description
-identifies the intended term without giving it away. When adding a reverse
-card to an existing note, preserve the wording unless a wording change is
-separately proposed for review. Prefer one direction for named laws or theorems,
-situations → methods, and tasks → procedures, proofs, or implementations.
-For example, recalling Gauss's law from its name does not imply the name is
-worth recalling from the formula.
+When adding a reverse card to an existing note, preserve the wording unless
+a wording change is separately proposed for review. Prefer one direction
+for named laws or theorems, situations → methods, and tasks → procedures,
+proofs, or implementations. For example, recalling Gauss's law from its
+name does not imply the name is worth recalling from the formula.
 
 ### One-by-one processes
 
