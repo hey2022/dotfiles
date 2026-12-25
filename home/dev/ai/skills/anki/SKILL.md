@@ -451,6 +451,8 @@ cards, list what each cloze tests (e.g. `c1`: term → definition; `c2`:
 definition → term). For other models, show only the cards the populated
 fields and live templates will generate. Show the full proposed Extra for
 each draft that has it, rendered as it will read on the card.
+Separate drafts in a review set with a Markdown horizontal rule (`---`)
+on its own line, with a blank line above and below.
 
 **Accept-all summary.** End every set with one line stating what "accept
 all" would leave unreviewed: counts for format risk (structure, length, or
